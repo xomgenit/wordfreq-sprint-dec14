@@ -35,7 +35,7 @@ function grow() {
   const oldKeys = keys, oldCounts = counts, oldSlots = slots;
   cap <<= 1;
   mask = cap - 1;
-  shift = 32 - Math.log2(cap);
+  shift--; // doubling cap moves the Fibonacci window one bit down
   keys = new Float64Array(cap);
   counts = new Int32Array(cap);
   slots = new Int32Array(cap);
